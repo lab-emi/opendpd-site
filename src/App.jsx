@@ -44,7 +44,7 @@ function App() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
-            <p className="mb-5 text-sm font-semibold tracking-wide text-cyan-300">OpenDPD 2.4.3 · Available in your browser</p>
+            <p className="mb-5 text-sm font-semibold tracking-wide text-cyan-300">OpenDPD 2.4.3</p>
             <img src={`${import.meta.env.BASE_URL}opendpd-studio-logo-inverse.svg`} alt="OpenDPD Studio" className="mx-auto mb-8 w-full max-w-lg" />
             <h1 className="text-4xl md:text-6xl font-bold mb-6 tracking-tight">
               Train a digital predistorter.<br />
@@ -98,11 +98,11 @@ function App() {
           >
             <h2 className="text-3xl md:text-4xl font-bold mb-4 text-center">Jeffrey’s Test Signals</h2>
             <p className="text-slate-400 text-center mb-6 max-w-2xl mx-auto">
-              Load 16 published 5G NR, Wi-Fi and single-carrier QAM waveforms from Jeffrey S. Walling and collaborators. Preview the original I/Q samples, download the waveform with its citation metadata, or use it to drive a Virtual PA.
+              OpenDPD 2.4.3 bundles 16 published 5G NR, Wi-Fi and single-carrier QAM waveforms from Jeffrey S. Walling and collaborators. Install the release to preview the original I/Q samples, download them with citation metadata, or use them to drive a Virtual PA.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4 mb-12">
-              <a href="/studio/#/signal-generator?family=pa-standard" className="inline-flex items-center gap-2 rounded-full bg-cyan-300 px-4 py-3 text-sm font-bold text-slate-950 hover:bg-cyan-200 transition-colors">
-                Open the test signals <ArrowRight size={16} />
+              <a href={docsPage('guides/signal-generator/#jeffreys-test-signals')} className="inline-flex items-center gap-2 rounded-full bg-cyan-300 px-4 py-3 text-sm font-bold text-slate-950 hover:bg-cyan-200 transition-colors">
+                Use the test signals <ArrowRight size={16} />
               </a>
               <a href={docsPage('releases/2.4.3/')} className="text-cyan-300 hover:text-cyan-200 underline underline-offset-4">2.4.3 release notes</a>
               <a href="https://github.com/noyades/PA-standard-sig" className="text-cyan-300 hover:text-cyan-200 underline underline-offset-4">PA Standard Signal Library</a>
