@@ -4,7 +4,7 @@ import { Github, Terminal, BookOpen, Cpu, Zap, Layers, ArrowRight, ExternalLink,
 
 // The documentation site is built from the OpenDPD repository (docs/ + mkdocs.yml) and deployed to GitHub Pages.
 const RELEASE = '2.5.0';
-const INSTALL_COMMAND = `uv pip install "opendpd==${RELEASE}" --torch-backend=auto`;
+const INSTALL_SPEC = `"opendpd==${RELEASE}" --torch-backend=auto`;
 const COLAB_URL = 'https://colab.research.google.com/github/lab-emi/OpenDPD/blob/main/examples/OpenDPD_Tutorial.ipynb';
 const DOCS_URL = 'https://lab-emi.github.io/OpenDPD/';
 const docsPage = (path) => `${DOCS_URL}${path}`;
@@ -85,7 +85,7 @@ function App() {
               <img src={`${import.meta.env.BASE_URL}studio-arena.png`} alt="OpenDPD DPD Arena — APA_200MHz_b configuration rankings" className="w-full rounded-xl" />
               <span className="flex items-center justify-between px-4 py-4 font-semibold text-cyan-200">Open the interactive Studio <ArrowRight size={20} /></span>
             </a>
-            <p className="mt-7 text-sm text-slate-400">In a Python 3.11–3.15 environment <code className="mt-2 inline-block max-w-full break-words rounded-md bg-slate-900 px-3 py-2 text-slate-200 sm:mt-0 sm:ml-1">{INSTALL_COMMAND}</code></p>
+            <p className="mt-7 text-sm text-slate-400">In an activated Python 3.11–3.15 environment <code className="mt-2 inline-block max-w-full break-words rounded-md bg-slate-900 px-3 py-2 text-slate-200 sm:mt-0 sm:ml-1">uv pip install {INSTALL_SPEC}</code></p>
           </Motion.div>
         </div>
       </section>
@@ -356,7 +356,7 @@ function App() {
                 <h3 className="text-xl font-bold mb-2">Installation</h3>
                 <div className="bg-slate-950 rounded-lg p-3 sm:p-4 font-mono text-[13px] sm:text-sm text-slate-300 mb-4">
                   <div className="select-all">uv venv --python 3.12</div>
-                  <div className="select-all mt-3">{INSTALL_COMMAND}</div>
+                  <div className="select-all mt-3">uv pip install --python .venv {INSTALL_SPEC}</div>
                   <div className="select-all mt-3">uv run --no-project --python .venv opendpd --version</div>
                 </div>
               </div>
