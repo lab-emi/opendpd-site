@@ -1,257 +1,36 @@
-# Deployment Guide for OpenDPD Website
+# Publishing the OpenDPD website
 
-This guide covers multiple deployment options for the OpenDPD project website. Choose the option that best fits your needs.
+The homepage and Studio frontend share one static artifact. The [GitHub Actions workflow](.github/workflows/deploy.yml) builds it and deploys a copy to GitHub Pages. A separate Cloudflare Worker serves [opendpd.com](https://opendpd.com/) and [Studio](https://opendpd.com/studio/). A green Pages deployment alone leaves the current Worker serving its previous assets.
 
-## Prerequisites
+The [documentation](https://lab-emi.github.io/OpenDPD/) has its own workflow in the OpenDPD repository. The public API and GPU worker also have a [separate rollout](https://lab-emi.github.io/OpenDPD/architecture/public-studio/#deployment). Updating homepage text does not require restarting them.
 
-- Node.js 20+ installed
-- npm or yarn package manager
-- Git repository access
+## Build the combined site
 
-## Local Development
+1. Complete [local checks](QUICK_START.md), review the PR against the current branch and record the approved commit.
+2. Check `STUDIO_REF` in this repository. Pin the full OpenDPD commit that matches the running API. For a homepage-only change, retain the existing approved reference. For a coordinated upgrade, verify the compute service first.
+3. A push to `main` builds and deploys Pages. Manual dispatch accepts `studio_ref`, which overrides the repository variable for that run only. Supply an explicit reviewed reference if the variable is missing. Do not rely on the workflow’s historical fallback.
+4. Save the successful run URL, website commit, Studio commit and `github-pages` artifact digest. Verify the archive before staging it for the public site.
 
-First, ensure the site works locally:
+The workflow installs the homepage dependencies with `npm ci`, builds `dist/`, then builds `frontend/` from the selected OpenDPD checkout using these settings.
 
-```bash
-npm install
-npm run dev
+```dotenv
+VITE_STUDIO_MODE=web
+VITE_API_ORIGIN=https://api.opendpd.com
+VITE_BASE_PATH=./
 ```
 
-Visit `http://localhost:5173` to preview the site.
+The second build goes under `dist/studio/`. The combined artifact retains the homepage at `/` and includes `.nojekyll`. Keep API credentials, tunnel configuration and private service files out of the frontend.
 
-## Build for Production
+## Publish on the public domain
 
-```bash
-npm run build
-```
+- Record the serving Worker version and its asset binding. Compare the staged homepage against the reviewed build. For a homepage-only update, check that the deployed Studio application files are unchanged.
+- Upload a new version using the verified static files. Preserve the existing Worker script, asset routing, custom domains and redirects. The canonical origin is `https://opendpd.com`. The `/studio` path needs the trailing slash for relative assets.
+- Verify the new version and configuration before switching traffic. Keep the previous version available for rollback.
 
-The production build will be in the `dist/` directory.
+## Verify and recover
 
-## Deployment Options
+From a fresh browser session, check the homepage version, installation commands and study links. Open Studio through the homepage and check [build metadata](https://opendpd.com/studio/build-info.json) against the intended release. Verify that the client reaches the public API on the canonical origin. For a Studio change, follow the [service validation procedure](https://lab-emi.github.io/OpenDPD/architecture/public-studio/#deployment).
 
-### Option 1: Netlify (Recommended - Easiest)
+If the public check fails, route traffic back to the recorded Worker version and recheck both paths. For a source rollback, revert the website change through a reviewed PR and restore the earlier `STUDIO_REF` if it changed. Verify the replacement Pages artifact independently.
 
-Netlify offers free hosting with automatic deployments from GitHub.
-
-#### Steps:
-
-1. **Push your code to GitHub** (if not already done)
-
-2. **Sign up/Login to Netlify**
-   - Go to [netlify.com](https://www.netlify.com)
-   - Sign up with your GitHub account
-
-3. **Create a new site**
-   - Click "Add new site" → "Import an existing project"
-   - Connect your GitHub repository
-   - Select the repository
-
-4. **Configure build settings**
-   - **Build command**: `npm run build`
-   - **Publish directory**: `dist`
-   - Netlify will automatically detect the `netlify.toml` configuration
-
-5. **Deploy**
-   - Click "Deploy site"
-   - Netlify will build and deploy automatically
-   - You'll get a URL like `https://your-site-name.netlify.app`
-
-6. **Custom Domain (Optional)**
-   - Go to Site settings → Domain management
-   - Add your custom domain
-   - Follow DNS configuration instructions
-
-#### Continuous Deployment
-
-Netlify automatically deploys on every push to your main branch. The `netlify.toml` file is already configured.
-
-### Option 2: Vercel (Fast & Modern)
-
-Vercel provides excellent performance and is great for React/Vite apps.
-
-#### Steps:
-
-1. **Install Vercel CLI** (optional, can use web interface)
-   ```bash
-   npm i -g vercel
-   ```
-
-2. **Deploy via Web Interface**
-   - Go to [vercel.com](https://vercel.com)
-   - Sign up with GitHub
-   - Click "Add New Project"
-   - Import your GitHub repository
-   - Configure:
-     - **Framework Preset**: Vite
-     - **Build Command**: `npm run build`
-     - **Output Directory**: `dist`
-   - Click "Deploy"
-
-3. **Deploy via CLI**
-   ```bash
-   vercel
-   ```
-   Follow the prompts. For production:
-   ```bash
-   vercel --prod
-   ```
-
-The `vercel.json` file is already configured for optimal settings.
-
-### Option 3: GitHub Pages
-
-Free hosting directly from your GitHub repository.
-
-#### Steps:
-
-1. **Update Vite config for GitHub Pages**
-   The `vite.config.js` needs to be updated if deploying to a subdirectory:
-   ```javascript
-   export default defineConfig({
-     plugins: [react()],
-     base: '/OpenDPD/', // Replace with your repository name
-   })
-   ```
-
-2. **Enable GitHub Pages**
-   - Go to your repository → Settings → Pages
-   - Source: GitHub Actions
-   - The workflow file (`.github/workflows/deploy.yml`) is already configured
-
-3. **Deploy**
-   - Push to main/master branch
-   - GitHub Actions will automatically build and deploy
-   - Your site will be available at `https://your-username.github.io/OpenDPD/`
-
-### Option 4: Cloudflare Pages
-
-Cloudflare offers fast global CDN and free hosting.
-
-#### Steps:
-
-1. **Sign up at [Cloudflare Pages](https://pages.cloudflare.com)**
-
-2. **Connect Repository**
-   - Click "Create a project"
-   - Connect your GitHub repository
-
-3. **Configure Build**
-   - **Framework preset**: Vite
-   - **Build command**: `npm run build`
-   - **Build output directory**: `dist`
-
-4. **Deploy**
-   - Click "Save and Deploy"
-   - Your site will be live at `https://your-project.pages.dev`
-
-### Option 5: Traditional Web Hosting
-
-For traditional hosting providers (cPanel, FTP, etc.):
-
-1. **Build the site**
-   ```bash
-   npm run build
-   ```
-
-2. **Upload contents**
-   - Upload all files from the `dist/` directory
-   - Ensure `index.html` is in the root of your web directory
-
-3. **Configure server**
-   - Ensure your server supports SPA routing (redirects all routes to `index.html`)
-   - For Apache, add `.htaccess`:
-     ```apache
-     <IfModule mod_rewrite.c>
-       RewriteEngine On
-       RewriteBase /
-       RewriteRule ^index\.html$ - [L]
-       RewriteCond %{REQUEST_FILENAME} !-f
-       RewriteCond %{REQUEST_FILENAME} !-d
-       RewriteRule . /index.html [L]
-     </IfModule>
-     ```
-
-## Performance Optimization
-
-The site is already optimized with:
-- ✅ Code splitting
-- ✅ Asset optimization
-- ✅ Lazy loading
-- ✅ Modern build tools (Vite)
-
-### Additional Optimizations
-
-1. **Image Optimization**
-   - Consider using WebP format for images
-   - Add image compression tools
-
-2. **CDN**
-   - All deployment platforms above include CDN
-   - For custom hosting, consider Cloudflare CDN
-
-3. **Analytics** (Optional)
-   - Add Google Analytics or Plausible Analytics
-   - Add to `index.html`:
-     ```html
-     <!-- Google Analytics -->
-     <script async src="https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID"></script>
-     ```
-
-## Environment Variables
-
-If you need environment variables:
-
-1. **Create `.env` file** in the project root directory:
-   ```
-   VITE_API_URL=https://api.example.com
-   ```
-
-2. **Access in code**:
-   ```javascript
-   const apiUrl = import.meta.env.VITE_API_URL
-   ```
-
-3. **Set in deployment platform**:
-   - Netlify: Site settings → Environment variables
-   - Vercel: Project settings → Environment Variables
-   - GitHub Pages: Repository → Settings → Secrets
-
-## Troubleshooting
-
-### Build Fails
-
-- Check Node.js version (requires 20+)
-- Clear `node_modules` and reinstall: `rm -rf node_modules && npm install`
-- Check for TypeScript/ESLint errors: `npm run lint`
-
-### Routing Issues (404 on refresh)
-
-- Ensure your hosting platform is configured for SPA routing
-- Check redirect rules in `netlify.toml` or `vercel.json`
-
-### Images Not Loading
-
-- Ensure images are in `public/` directory
-- Check image paths (should start with `/` not `./`)
-
-### Performance Issues
-
-- Check bundle size: `npm run build` shows size analysis
-- Use browser DevTools Network tab
-- Consider code splitting for large components
-
-## Recommended Setup
-
-For the best experience, we recommend:
-
-1. **Development**: Use Netlify or Vercel for automatic deployments
-2. **Custom Domain**: Configure DNS for your domain
-3. **Analytics**: Add Google Analytics or Plausible
-4. **Monitoring**: Set up error tracking (Sentry, etc.)
-
-## Support
-
-For issues specific to OpenDPD, visit:
-- GitHub: [https://github.com/Lab-EMI/OpenDPD](https://github.com/Lab-EMI/OpenDPD)
-- Lab Website: [https://www.tudemi.com](https://www.tudemi.com)
-
+The Netlify and Vercel configuration files apply only to optional standalone previews. Those builds do not assemble the production Studio client or grant access to the hosted API.
