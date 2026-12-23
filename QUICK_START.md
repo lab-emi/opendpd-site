@@ -1,52 +1,26 @@
-# Quick Start - Deploy OpenDPD Website
+# Preview the OpenDPD homepage
 
-## Fastest Deployment (5 minutes)
+To run OpenDPD experiments, open [Studio](https://opendpd.com/studio/) or follow the [Python installation guide](https://lab-emi.github.io/OpenDPD/install/). The commands here are for website contributors.
 
-### Option 1: Netlify (Recommended)
+## Develop
 
-1. Go to [netlify.com](https://www.netlify.com) and sign up with GitHub
-2. Click "Add new site" → "Import an existing project"
-3. Select your OpenDPD repository
-4. Configure:
-   - **Build command**: `npm run build`
-   - **Publish directory**: `dist`
-5. Click "Deploy site"
-6. Done! Your site is live at `https://your-site.netlify.app`
+From this checkout, use Node.js 22.22.2 or a compatible later Node 22 release with npm.
 
-### Option 2: Vercel
-
-1. Go to [vercel.com](https://vercel.com) and sign up with GitHub
-2. Click "Add New Project"
-3. Import your repository
-4. Configure:
-   - **Framework**: Vite
-5. Click "Deploy"
-6. Done! Your site is live
-
-## Local Testing
-
-```bash
-npm install
+```sh
+npm ci
 npm run dev
 ```
 
-Visit `http://localhost:5173`
+Open the local address printed by Vite. Edit `src/App.jsx` for homepage text. Stop the server with Ctrl+C.
 
-## Build Locally
+## Check the production build
 
-```bash
+```sh
+npm run lint
 npm run build
+npm run preview
 ```
 
-Output is in `dist/` directory.
+Open the preview on a desktop and at a narrow viewport. Verify that installation commands wrap, the notebook opens the maintained GitHub file, and the documentation links reach the intended sections. Try the PA and DPD commands from an empty directory with the published package. Check both models' settings if you change the example.
 
-## Custom Domain
-
-After deployment, add your custom domain in:
-- **Netlify**: Site settings → Domain management
-- **Vercel**: Project settings → Domains
-
-## Need Help?
-
-See [DEPLOYMENT.md](./DEPLOYMENT.md) for detailed instructions and troubleshooting.
-
+A local Vite build produces the homepage in `dist/`. The [deployment workflow](DEPLOYMENT.md) adds `dist/studio/` from a separate checkout. Check Studio navigation on the combined build. Launch a real public session only on the canonical origin.

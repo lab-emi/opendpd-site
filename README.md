@@ -1,126 +1,32 @@
-# OpenDPD Website
+# OpenDPD website
 
-A modern, responsive landing page for the OpenDPD project - an open-source end-to-end learning framework built in PyTorch for modeling nonlinear analog and RF circuits and learning the digital pre-distortion (DPD) that linearizes them, benchmarked on measured power amplifiers (PA).
+[OpenDPD](https://opendpd.com/) introduces power amplifier modeling and digital predistortion, links to the [hosted Studio](https://opendpd.com/studio/) and provides a quick start for the published Python package.
 
-## Overview
+| To change | Edit |
+| --- | --- |
+| Homepage text, commands, research links and navigation | `src/App.jsx` |
+| Search and social metadata | `index.html` |
+| Homepage screenshots and logos | `public/` |
+| Studio and its API | [OpenDPD](https://github.com/lab-emi/OpenDPD) |
+| [Documentation](https://lab-emi.github.io/OpenDPD/) | [OpenDPD documentation sources](https://github.com/lab-emi/OpenDPD/tree/main/docs) |
 
-This website showcases the OpenDPD framework, featuring:
-- **Performance Metrics**: Side-by-side comparison of OpenDPDv1 and v2 results
-- **Architecture Visualization**: Visual diagrams and feature highlights
-- **Dataset Showcase**: Available datasets for research
-- **Quick Start Guide**: Code examples and installation instructions
-- **Research Publications**: Links to published papers
+## Work locally
 
-## Tech Stack
+Use Node.js 22.22.2 or a compatible later version of Node 22 and npm. From this checkout, run the following commands.
 
-- **React 19** - Modern React with latest features
-- **Vite 7** - Fast build tool and dev server
-- **Tailwind CSS** - Utility-first CSS framework
-- **Framer Motion** - Animation library
-- **Lucide React** - Icon library
-
-## Quick Start
-
-### Prerequisites
-
-- Node.js 20+ installed
-- npm or yarn package manager
-
-### Installation
-
-```bash
-npm install
-```
-
-### Development
-
-Start the development server:
-
-```bash
+```sh
+npm ci
 npm run dev
 ```
 
-Visit `http://localhost:5173` to preview the site.
+Open the URL Vite prints. The development server serves the homepage only. See [Quick start](QUICK_START.md) for production preview and link checks.
 
-### Build
+## Update the project information
 
-Build for production:
+- Keep `RELEASE`, the Python range, notebook link and sample commands aligned with the [installation guide](https://lab-emi.github.io/OpenDPD/install/). A wheel user has `opendpd` and `opendpd-cli` available. The file `main.py` belongs to a source checkout.
+- Verify hosted limits and deletion behavior against the [operator guide](https://lab-emi.github.io/OpenDPD/architecture/public-studio/) and [user guide](https://lab-emi.github.io/OpenDPD/guides/server-load/).
+- Quote Arena results from the [published configuration table](https://lab-emi.github.io/OpenDPD/performance/arena-reference-results/). Include the dataset, evaluation method, seed aggregation and model size. Keep [paper reproduction](https://lab-emi.github.io/OpenDPD/reproducing/) separate.
 
-```bash
-npm run build
-```
+## Publish
 
-The production build will be in the `dist/` directory.
-
-### Preview Production Build
-
-Preview the production build locally:
-
-```bash
-npm run preview
-```
-
-## Project Structure
-
-```
-opendpd-site/
-├── src/
-│   ├── App.jsx          # Main application component
-│   ├── App.css          # Application styles
-│   ├── main.jsx         # Application entry point
-│   ├── index.css        # Global styles
-│   └── assets/          # Static assets
-├── public/              # Public assets (images, etc.)
-├── dist/                # Production build output (gitignored)
-├── index.html           # HTML template
-├── vite.config.js       # Vite configuration
-├── tailwind.config.js   # Tailwind CSS configuration
-├── postcss.config.js    # PostCSS configuration
-├── eslint.config.js     # ESLint configuration
-├── netlify.toml         # Netlify deployment config
-├── vercel.json          # Vercel deployment config
-└── .github/workflows/   # GitHub Actions workflows
-```
-
-## Deployment
-
-This project is configured for deployment on multiple platforms:
-
-- **Netlify** - See `netlify.toml` for configuration
-- **Vercel** - See `vercel.json` for configuration
-- **GitHub Pages** - See `.github/workflows/deploy.yml` for CI/CD
-
-For detailed deployment instructions, see:
-- [QUICK_START.md](./QUICK_START.md) - Fast deployment guide
-- [DEPLOYMENT.md](./DEPLOYMENT.md) - Comprehensive deployment guide
-
-## Features
-
-- ✅ Responsive design (mobile, tablet, desktop)
-- ✅ Smooth animations and transitions
-- ✅ SEO optimized with meta tags
-- ✅ Fast loading with Vite optimizations
-- ✅ Modern dark theme UI
-- ✅ Accessible components
-
-## Scripts
-
-- `npm run dev` - Start development server
-- `npm run build` - Build for production
-- `npm run preview` - Preview production build
-- `npm run lint` - Run ESLint
-
-## Links
-
-- **Documentation**: [https://lab-emi.github.io/OpenDPD/](https://lab-emi.github.io/OpenDPD/) (built from the OpenDPD repository's `docs/`)
-- **OpenDPD GitHub**: [https://github.com/Lab-EMI/OpenDPD](https://github.com/Lab-EMI/OpenDPD)
-- **Lab Website**: [https://www.tudemi.com](https://www.tudemi.com)
-- **Colab Tutorial**: [Google Colab Notebook](https://colab.research.google.com/drive/1o5X8hztWyMKaMhPs2gUf2fZABCq2nUjn?usp=sharing)
-
-## License
-
-This project is part of the OpenDPD framework. See the main OpenDPD repository for license information.
-
-## Contributing
-
-Contributions are welcome! Please refer to the main [OpenDPD repository](https://github.com/Lab-EMI/OpenDPD) for contribution guidelines.
+[Deployment](DEPLOYMENT.md) explains the combined Pages build, the public Cloudflare Worker and rollback. Only the OpenDPD repository publishes the MkDocs site. See [contribution guidance](https://github.com/lab-emi/OpenDPD/blob/main/CONTRIBUTING.md) and the [project license](https://github.com/lab-emi/OpenDPD/blob/main/LICENSE).
