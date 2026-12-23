@@ -3,6 +3,8 @@ import { motion as Motion } from 'framer-motion';
 import { Github, Terminal, BookOpen, Cpu, Zap, Layers, ArrowRight, ExternalLink, Download, Code, Database, TrendingUp, Sparkles, BarChart3, Film, Layout, LineChart, Rocket, FileText, Quote } from 'lucide-react';
 
 // The documentation site is built from the OpenDPD repository (docs/ + mkdocs.yml) and deployed to GitHub Pages.
+const RELEASE = '2.5.0';
+const INSTALL_COMMAND = `uv pip install "opendpd==${RELEASE}" --torch-backend=auto`;
 const DOCS_URL = 'https://lab-emi.github.io/OpenDPD/';
 const docsPage = (path) => `${DOCS_URL}${path}`;
 
@@ -44,7 +46,7 @@ function App() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
-            <p className="mb-5 text-sm font-semibold tracking-wide text-cyan-300">OpenDPD 2.4.3</p>
+            <p className="mb-5 text-sm font-semibold tracking-wide text-cyan-300">OpenDPD {RELEASE}</p>
             <img src={`${import.meta.env.BASE_URL}opendpd-studio-logo-inverse.svg`} alt="OpenDPD Studio" className="mx-auto mb-8 w-full max-w-lg" />
             <h1 className="text-4xl md:text-6xl font-bold mb-6 tracking-tight">
               Train a digital predistorter.<br />
@@ -77,17 +79,17 @@ function App() {
                 Read the Docs
               </a>
             </div>
-            <p className="mt-5 text-sm text-slate-400">Trial workspaces · Cleared after 2 hours of IP inactivity · Download results to keep them</p>
+            <p className="mt-5 text-sm text-slate-400">Download your results before your workspace expires. Cleanup starts after 2 hours of inactivity or at 11:55 or 23:55 UTC, whichever comes first.</p>
             <a href="/studio/" className="mt-10 block overflow-hidden rounded-2xl border border-white/15 bg-slate-900 p-2 text-left shadow-2xl transition-colors hover:border-cyan-300/70 focus-visible:outline focus-visible:outline-4 focus-visible:outline-cyan-300" aria-label="Try OpenDPD Studio from this screenshot">
               <img src={`${import.meta.env.BASE_URL}studio-arena.png`} alt="OpenDPD DPD Arena — APA_200MHz_b configuration rankings" className="w-full rounded-xl" />
               <span className="flex items-center justify-between px-4 py-4 font-semibold text-cyan-200">Open the interactive Studio <ArrowRight size={20} /></span>
             </a>
-            <p className="mt-7 text-sm text-slate-400">Prefer to run locally? <code className="ml-1 rounded-md bg-slate-900 px-3 py-2 text-slate-200">uv pip install "opendpd==2.4.3" --torch-backend=auto</code></p>
+            <p className="mt-7 text-sm text-slate-400">Run locally with Python 3.11–3.15 <code className="mt-2 inline-block max-w-full break-words rounded-md bg-slate-900 px-3 py-2 text-slate-200 sm:mt-0 sm:ml-1">{INSTALL_COMMAND}</code></p>
           </Motion.div>
         </div>
       </section>
 
-      {/* OpenDPD 2.4.3 */}
+      {/* Current release */}
       <section id="whats-new" className="py-24 px-6 bg-slate-900/50">
         <div className="container mx-auto max-w-6xl">
           <Motion.div
@@ -96,15 +98,19 @@ function App() {
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
           >
-            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-center">Jeffrey’s Test Signals</h2>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-center">Compare DPD models across random seeds</h2>
             <p className="text-slate-400 text-center mb-6 max-w-2xl mx-auto">
-              OpenDPD 2.4.3 bundles 16 published 5G NR, Wi-Fi and single-carrier QAM waveforms from Jeffrey S. Walling and collaborators. Install the release to preview the original I/Q samples, download them with citation metadata, or use them to drive a Virtual PA.
+              Train one PA model per seed and reuse it across the DPD models you want to compare. The CLI can resume an interrupted study and report each result alongside the mean and standard deviation.
+            </p>
+            <p className="text-slate-400 text-center mb-6 max-w-2xl mx-auto">
+              Studio now offers up to 36 runs per workspace within 4 hours of total compute time. Each run can use up to 1 hour. Check your remaining allowance in Experiments.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4 mb-12">
-              <a href={docsPage('guides/signal-generator/#jeffreys-test-signals')} className="inline-flex items-center gap-2 rounded-full bg-cyan-300 px-4 py-3 text-sm font-bold text-slate-950 hover:bg-cyan-200 transition-colors">
-                Use the test signals <ArrowRight size={16} />
+              <a href={docsPage('tutorials/headless-cli/#compare-dpd-models-across-seeds')} className="inline-flex items-center gap-2 rounded-full bg-cyan-300 px-4 py-3 text-sm font-bold text-slate-950 hover:bg-cyan-200 transition-colors">
+                Try the five-seed example <ArrowRight size={16} />
               </a>
-              <a href={docsPage('releases/2.4.3/')} className="text-cyan-300 hover:text-cyan-200 underline underline-offset-4">2.4.3 release notes</a>
+              <a href={docsPage(`releases/${RELEASE}/`)} className="text-cyan-300 hover:text-cyan-200 underline underline-offset-4">{RELEASE} release notes</a>
+              <a href={docsPage('guides/signal-generator/#jeffreys-test-signals')} className="text-cyan-300 hover:text-cyan-200 underline underline-offset-4">Jeffrey’s Test Signals</a>
               <a href="https://github.com/noyades/PA-standard-sig" className="text-cyan-300 hover:text-cyan-200 underline underline-offset-4">PA Standard Signal Library</a>
             </div>
           </Motion.div>
@@ -344,7 +350,7 @@ function App() {
                 <h3 className="text-xl font-bold mb-2">Installation</h3>
                 <div className="bg-slate-950 rounded-lg p-4 font-mono text-sm text-slate-300 mb-4">
                   <div className="text-blue-400">$</div>
-                  <div className="mt-1">uv pip install opendpd --torch-backend=auto</div>
+                  <div className="mt-1">{INSTALL_COMMAND}</div>
                 </div>
               </div>
             </div>
